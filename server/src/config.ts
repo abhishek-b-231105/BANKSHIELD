@@ -9,7 +9,7 @@ export const config = {
   nodeEnv: process.env.NODE_ENV ?? 'development',
   allowedOrigins: rawOrigins
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean),
   geminiApiKey: (process.env.GEMINI_API_KEY ?? '').trim(),
   geminiModel: (process.env.GEMINI_MODEL ?? 'gemini-2.5-flash').trim(),

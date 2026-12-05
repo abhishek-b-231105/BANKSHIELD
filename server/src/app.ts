@@ -8,6 +8,7 @@ import { apiRouter } from './routes/api.js';
 export function createApp() {
   const app = express();
 
+  app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(helmet());
 
@@ -15,17 +16,27 @@ export function createApp() {
     cors({
       origin: (origin, callback) => {
         // Allow requests with no origin (curl, health checks, server-to-server)
-        if (!origin || config.allowedOrigins.includes(origin)) {
+        const normalizedOrigin = origin?.replace(/\/+$/, '');
+        if (!normalizedOrigin || config.allowedOrigins.includes(normalizedOrigin)) {
           callback(null, true);
           return;
         }
         callback(new Error('Not allowed by CORS policy'));
       },
-      methods: ['GET', 'POST'],
+      methods: ['GET', 'POST', 'OPTIONS'],
+      allowedHeaders: ['Content-Type'],
     }),
   );
 
   app.use(express.json({ limit: '16kb' }));
+
+  app.get('/', (_req, res) => {
+    res.json({
+      status: 'ok',
+      service: 'BANKSHIELD API',
+      endpoints: ['/api/health', '/api/analyze-message', '/api/analyze-url'],
+    });
+  });
 
   const analysisLimiter = rateLimit({
     windowMs: 60 * 1000,

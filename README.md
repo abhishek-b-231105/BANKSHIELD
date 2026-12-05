@@ -48,16 +48,16 @@ npm run build
 
 ---
 
-## Deployment
+## Deployment (Two Vercel Projects)
 
+- **Backend (`server/`) on Vercel**:
+  - Root directory: `server`
+  - Framework preset: `Express`
+  - Env vars: `ALLOWED_ORIGINS` (your deployed frontend URL), `GEMINI_API_KEY` (optional), `GEMINI_MODEL=gemini-2.5-flash`
 - **Frontend (`client/`) on Vercel**:
   - Root directory: `client`
+  - Framework preset: `Vite`
   - Build command: `npm run build`
   - Output directory: `dist`
-  - Env var: `VITE_API_URL=https://<your-backend-host>`
-- **Backend (`server/`) on Render / Railway / Fly.io**:
-  - Root directory: `server`
-  - Build command: `npm install && npm run build`
-  - Start command: `npm start`
-  - Env vars: `PORT`, `ALLOWED_ORIGINS`, `GEMINI_API_KEY`, `GEMINI_MODEL`
+  - Env var: `VITE_API_URL=https://<your-vercel-backend-domain>`
 
