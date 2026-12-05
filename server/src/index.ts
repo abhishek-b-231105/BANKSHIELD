@@ -1,5 +1,5 @@
 import express from 'express';
-import { createApp } from './app.js';
+import { createApp } from './application.js';
 import { config } from './config.js';
 
 const app = createApp();

@@ -1,7 +1,7 @@
 import cors from 'cors';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import { rateLimit } from 'express-rate-limit';
-import helmet from 'helmet';
+import * as helmetModule from 'helmet';
 import { config } from './config.js';
 import { apiRouter } from './routes/api.js';
 
@@ -10,7 +10,7 @@ export function createApp() {
 
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
-  app.use(helmet());
+  app.use(helmetModule.default());
 
   app.use(
     cors({
